@@ -92,3 +92,6 @@ button{font:inherit;color:var(--text);border:0;cursor:pointer;background:none;-w
   60%{opacity:1}
   to{transform:translate(var(--x),calc(var(--y) + 60px)) scale(1.2) rotate(25deg);opacity:0}
 }
+
+/* Ammu's own font */
+.ammu{font-family:'Lobster',cursive;color:var(--pink)}
