@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027 ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="floaters" aria-hidden="true"></div>
+<div id="controls">
+  <button id="play" aria-label="Play or pause music">▶️</button>
+  <button id="mute" aria-label="Mute or unmute">🔊</button>
+</div>
+
+<!-- Screen 1: cake -->
+<section class="screen active" id="s1"><div class="inner">
+  <h1>Hey Beautiful ❤️</h1>
+  <p>Before the year begins, I made a little world just for you.</p>
+  <button id="cake" aria-label="Tap the cake to blow out the candles">
+    <span class="candles">
+      <span class="candle"><i class="flame"></i></span>
+      <span class="candle"><i class="flame"></i></span>
+      <span class="candle"><i class="flame"></i></span>
+    </span>
+    <span class="tier top"></span>
+    <span class="tier bottom"></span>
+    <span class="plate"></span>
+  </button>
+  <p id="wish" aria-live="polite">Make a wish and tap the cake 🕯️</p>
+  <button class="btn ghost" id="mic">Or blow into the mic 🎤</button>
+  <button class="btn hidden" id="next1" data-go="s2">Continue ✨</button>
+</div></section>
+
+<!-- Screen 2: New Year -->
+<section class="screen" id="s2"><div class="inner">
+  <h1>Happy New Year</h1>
+  <div class="year">2027</div>
+  <p>A new beginning, new dreams to chase, and a whole year of memories waiting for us.</p>
+  <button class="btn" data-go="s3">Open Your Love Letter 💌</button>
+</div></section>
+
+<!-- Screen 3: letter -->
+<section class="screen" id="s3"><div class="inner">
+  <article class="letter">
+    <h2>My dearest,</h2>
+    <p>As we welcome 2027, I just want you to know how special you are.</p>
+    <p>I don't know what this new year has planned for us, but I genuinely hope it brings you endless happiness, success, beautiful smiles and everything your heart wishes for.</p>
+    <p>Thank you for being a beautiful part of my world. Even the smallest moments can become unforgettable when they involve someone special.</p>
+    <p>I hope this year gives us more reasons to smile, more memories to cherish and more moments that we will remember forever.</p>
+    <p>And if I could make just one wish for 2027, it would be to see you happy, always. ❤️</p>
+    <h2>Happy New Year, My Favourite Person! 💗</h2>
+    <!-- EDIT YOUR NAME BELOW -->
+    <p class="sign">With all my love,<br><span contenteditable="true" spellcheck="false">Prashu</span></p>
+  </article>
+  <button class="btn" data-go="s4">One last surprise 🎁</button>
+</div></section>
+
+<!-- Screen 4: finale -->
+<section class="screen" id="s4"><div class="inner">
+  <div class="heart"></div>
+  <h2 class="big">No matter how many years pass, I hope I get to wish you every New Year.</h2>
+  <h1>Stay Happy. Stay Amazing. ❤️</h1>
+  <p>You deserve all the happiness in the world.</p>
+  <button class="btn ghost" data-go="s1">Replay 🔁</button>
+</div></section>
+
+<script src="script.js"></script>
+</body>
+</html>

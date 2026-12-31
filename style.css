@@ -1,0 +1,94 @@
+/* ===== Base ===== */
+:root{--navy:#0b0b2e;--purple:#4a1d6b;--pink:#ff6fa8;--gold:#ffd27a;--text:#fff1f8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;height:100dvh;overflow:hidden;color:var(--text);text-align:center;
+  font:500 1.2rem/1.6 'Cormorant Garamond',serif;
+  background:radial-gradient(circle at 50% 110%,#8a2c6d,var(--purple) 35%,var(--navy) 75%)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.3}
+h1{font-size:clamp(2.6rem,9vw,4.6rem);color:var(--gold);text-shadow:0 0 22px #ff6fa899}
+h2{font-size:clamp(1.8rem,6vw,2.4rem);color:var(--gold)}
+
+/* ===== Screens ===== */
+.screen{position:fixed;inset:0;display:flex;overflow-y:auto;padding:64px 18px 30px;
+  opacity:0;visibility:hidden;transform:scale(1.06);transition:.9s;z-index:2}
+.screen.active{opacity:1;visibility:visible;transform:none}
+.inner{margin:auto;width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:14px}
+
+/* ===== Buttons ===== */
+button{font:inherit;color:var(--text);border:0;cursor:pointer;background:none;-webkit-tap-highlight-color:transparent}
+.btn{padding:12px 28px;border-radius:40px;font-weight:700;background:linear-gradient(120deg,#d63d84,#8e44ad);
+  box-shadow:0 0 18px #ff6fa877;transition:.3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 34px var(--pink)}
+.ghost{background:#ffffff14;border:1px solid #ffd27a88}
+.hidden{display:none}
+#controls{position:fixed;top:12px;right:12px;z-index:5;display:flex;gap:8px}
+#controls button{width:42px;height:42px;border-radius:50%;background:#ffffff1c}
+
+/* ===== 3D cake ===== */
+#cake{position:relative;width:260px;height:250px;flex:none;animation:float 4s ease-in-out infinite;
+  filter:drop-shadow(0 0 30px #ff6fa8aa)}
+#cake span{display:block;position:absolute}
+.tier{left:50%;transform:translateX(-50%);border-radius:50%/18px;
+  background:linear-gradient(90deg,#b83272,#ff8fc0 30%,#ffc2dc 45%,#e9559a 80%,#9c2862)}
+/* frosted top surface and dripping icing */
+.tier::before{content:"";position:absolute;top:0;left:0;right:0;height:36px;border-radius:50%;
+  background:radial-gradient(ellipse,#fff0f7,#ffb3d4);box-shadow:0 5px 0 #ffd9ea}
+.tier::after{content:"";position:absolute;top:30px;left:8px;right:8px;height:22px;
+  background:radial-gradient(circle at 12px 0,#ffd9ea 11px,transparent 12px) 0 0/34px 22px}
+.top{width:160px;height:80px;top:85px;z-index:2}
+.bottom{width:230px;height:90px;top:142px}
+.plate{width:260px;height:34px;left:0;top:214px;border-radius:50%;z-index:-1;
+  background:linear-gradient(#ffe7ad,#a87825)}
+.candles{left:80px;top:45px;width:100px;height:56px;z-index:3}
+.candle{width:11px;height:52px;top:4px;left:12px;border-radius:4px;
+  background:repeating-linear-gradient(45deg,#fff 0 5px,var(--gold) 5px 10px)}
+.candle:nth-child(2){left:45px;top:-4px!important}
+.candle:nth-child(3){left:78px}
+.flame{position:absolute;bottom:100%;left:-2px;width:15px;height:25px;
+  border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff,#ffd23f 45%,#ff6b1a);
+  box-shadow:0 0 20px 8px #ffb34799;animation:flicker .3s infinite alternate}
+.out .flame{animation:blow .6s forwards}
+.smoke{position:absolute;bottom:100%;left:0;width:10px;height:10px;border-radius:50%;background:#ddd;
+  filter:blur(4px);animation:smoke 2.4s ease-out forwards;opacity:0}
+
+/* ===== Year, letter, finale ===== */
+.year{font-size:clamp(6rem,30vw,12rem);font-weight:700;line-height:1;
+  background:linear-gradient(#fff6d5,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 25px #ffd27a99);animation:float 4s ease-in-out infinite}
+.letter{padding:28px 24px;border-radius:24px;background:#ffffff14;border:1px solid #ffffff38;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 40px #ff6fa844}
+.letter p{margin:12px 0}
+.sign{font:1.9rem/1.5 'Great Vibes',cursive}
+.heart{width:110px;height:110px;margin:40px;background:var(--pink);transform:rotate(-45deg);position:relative;
+  filter:drop-shadow(0 0 30px var(--pink));animation:beat 1.3s infinite}
+.heart::before,.heart::after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:var(--pink)}
+.heart::before{top:-55px;left:0}
+.heart::after{left:55px;top:0}
+.big{color:var(--text)}
+
+/* ===== Floating hearts and petals ===== */
+#floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#floaters span{position:absolute;bottom:-40px;color:#ff8fc0;opacity:.5;animation:rise linear forwards}
+#floaters .petal{bottom:auto;top:-30px;width:16px;height:22px;border-radius:80% 0 80% 40%;
+  background:linear-gradient(#ff9dbd,#b8174f);opacity:.85;animation-name:fall}
+
+/* ===== Animations ===== */
+@keyframes float{50%{translate:0 -10px}}
+@keyframes flicker{to{transform:scale(.88,1.12) rotate(4deg)}}
+@keyframes blow{40%{transform:translateX(16px) skewX(-35deg) scale(.8)}to{transform:translateX(30px) scale(0);opacity:0}}
+@keyframes smoke{15%{opacity:.7}to{opacity:0;transform:translate(22px,-90px) scale(3.5)}}
+@keyframes beat{15%,45%{scale:1.15}30%{scale:1}}
+@keyframes rise{to{transform:translate(40px,-115vh) rotate(30deg)}}
+@keyframes fall{to{transform:translate(-70px,115vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){#floaters{display:none}#cake,.year,.heart{animation:none}}
+
+/* ===== Heart blast ===== */
+.heart.gone{visibility:hidden;animation:none}
+.mini{position:fixed;z-index:4;pointer-events:none;translate:-50% -50%;text-shadow:0 0 12px currentColor;
+  animation:blast ease-out forwards}
+@keyframes blast{
+  from{transform:translate(0,0) scale(.3)}
+  60%{opacity:1}
+  to{transform:translate(var(--x),calc(var(--y) + 60px)) scale(1.2) rotate(25deg);opacity:0}
+}
